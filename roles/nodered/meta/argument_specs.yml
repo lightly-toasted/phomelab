@@ -1,0 +1,51 @@
+---
+argument_specs:
+  main:
+    short_description: Node-RED
+    description:
+      - Low-code programming for event-driven applications
+    seealso:
+      - name: Node-RED
+        description: Homepage
+        link: https://nodered.org/
+    options:
+      nodered_enabled:
+        type: bool
+        required: false
+        default: false
+        description: Enable the Node-RED service
+      nodered_package:
+        type: str
+        required: false
+        default: nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#node-red
+        description: Nix package attribute for Node-RED
+      nodered_package_path:
+        type: path
+        required: false
+        default: /opt/nodered
+        description: Nix build output path for Node-RED
+      nodered_user:
+        type: str
+        required: false
+        default: nodered
+        description: System user for the Node-RED service
+      nodered_group:
+        type: str
+        required: false
+        default: nodered
+        description: System group for the Node-RED service
+      nodered_port:
+        type: str
+        required: false
+        default: "3018"
+        description: TCP port the Node-RED web interface listens on
+      nodered_data_dir:
+        type: path
+        required: false
+        default: /var/lib/nodered
+        description: Directory for Node-RED flows, settings and installed nodes
+      paperless_ngx_env:
+        type: dict
+        required: false
+        description: >-
+          Environment variables for Node-RED configuration

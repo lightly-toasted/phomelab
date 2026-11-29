@@ -1,0 +1,10 @@
+---
+nodered_enabled: false
+nodered_package: nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#node-red
+nodered_package_path: /opt/nodered
+nodered_user: nodered
+nodered_group: nodered
+
+nodered_port: "3018"
+nodered_data_dir: "/var/lib/{{ nodered_user }}"
+nodered_env: {}
