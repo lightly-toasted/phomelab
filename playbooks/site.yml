@@ -31,6 +31,7 @@
     - { role: chhoto_url, tags: [chhoto_url, service] }
     - { role: vikunja, tags: [vikunja, service] }
     - { role: nodered, tags: [nodered, service] }
+    - { role: traggo, tags: [traggo, service] }
 
     # reverse proxies
     - { role: caddy, tags: [caddy, service] }

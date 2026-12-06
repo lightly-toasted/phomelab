@@ -1,0 +1,50 @@
+---
+argument_specs:
+  main:
+    short_description: Traggo
+    description:
+      - Self-hosted tag-based time tracking
+    seealso:
+      - name: Traggo
+        description: Homepage
+        link: "https://traggo.net/"
+    options:
+      traggo_enabled:
+        type: bool
+        required: false
+        default: false
+        description: Enable the Traggo service
+      traggo_package:
+        type: str
+        required: false
+        default: github:lightly-toasted/phomelab/25a84e87b0bbbc3feace6ee037270563851e5635#traggo
+        description: Nix package attribute for Traggo
+      traggo_package_path:
+        type: path
+        required: false
+        default: /opt/traggo
+        description: Nix build output path for Traggo
+      traggo_user:
+        type: str
+        required: false
+        default: traggo
+        description: System user for the Traggo service
+      traggo_group:
+        type: str
+        required: false
+        default: traggo
+        description: System group for the Traggo service
+      traggo_port:
+        type: str
+        required: false
+        default: "3019"
+        description: TCP port for the Traggo web interface
+      traggo_env:
+        type: dict
+        required: false
+        default: {}
+        description: >-
+          Additional environment variables for Traggo. See
+          [`vars/main.yml#L2-L5`](https://github.com/lightly-toasted/phomelab/blob/main/roles/traggo/vars/main.yml#L2-L5)
+          and the [Traggo configuration docs](https://traggo.net/config/)
+          for available options.

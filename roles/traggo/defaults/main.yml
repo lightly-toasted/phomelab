@@ -1,0 +1,8 @@
+---
+traggo_enabled: false
+traggo_package: "github:lightly-toasted/phomelab/25a84e87b0bbbc3feace6ee037270563851e5635#traggo"
+traggo_package_path: /opt/traggo
+traggo_user: traggo
+traggo_group: traggo
+traggo_port: "3019"
+traggo_env: {} # https://traggo.net/config/

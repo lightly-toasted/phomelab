@@ -40,7 +40,7 @@ stdenv.mkDerivation {
 
   meta = {
     description = "Self-hosted tag-based time tracking";
-    homepage = "https://github.com/traggo/server";
+    homepage = "https://traggo.net/";
     changelog = "https://github.com/traggo/server/releases/tag/v${version}";
     license = lib.licenses.gpl3Only;
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
