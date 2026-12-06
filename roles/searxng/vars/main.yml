@@ -1,0 +1,9 @@
+---
+searxng_config_default:
+  use_default_settings: true
+  server:
+    secret_key: changeme
+
+searxng_env_default:
+  SEARXNG_SETTINGS_PATH: "{{ searxng_config_path }}"
+  SEARXNG_PORT: "{{ searxng_port }}"

@@ -1,0 +1,11 @@
+---
+searxng_enabled: false
+searxng_package: nixpkgs/c555305170f8bdcc9d420912c04cdf3d6d61d08c#searxng
+searxng_package_path: /opt/searxng
+searxng_user: searxng
+searxng_group: searxng
+
+searxng_port: "3020"
+searxng_config_path: /etc/searxng/settings.yml
+searxng_config: {}
+searxng_env: {}

@@ -32,6 +32,7 @@
     - { role: vikunja, tags: [vikunja, service] }
     - { role: nodered, tags: [nodered, service] }
     - { role: traggo, tags: [traggo, service] }
+    - { role: searxng, tags: [searxng, service] }
 
     # reverse proxies
     - { role: caddy, tags: [caddy, service] }

@@ -1,0 +1,41 @@
+---
+- name: Set SearXNG state fact
+  ansible.builtin.set_fact:
+    searxng_state: "{{ 'present' if searxng_enabled else 'absent' }}"
+
+- name: Build SearXNG
+  ansible.builtin.include_role:
+    name: nix_build
+  vars:
+    nix_build_attr: "{{ searxng_package }}"
+    nix_build_out: "{{ searxng_package_path }}"
+    nix_build_state: "{{ searxng_state }}"
+
+- name: Create s6 service
+  ansible.builtin.include_role:
+    name: s6_service
+  vars:
+    s6_service_name: searxng
+    s6_service_command: "exec {{ searxng_package_path }}/bin/searxng-run"
+    s6_service_user_name: "{{ searxng_user }}"
+    s6_service_user_group: "{{ searxng_group }}"
+    s6_service_env: "{{ searxng_env_default | combine(searxng_env, recursive=true) }}"
+    s6_service_state: "{{ searxng_state }}"
+
+- name: Ensure SearXNG configuration directory exists
+  when: searxng_enabled
+  ansible.builtin.file:
+    path: "{{ searxng_config_path | dirname }}"
+    state: directory
+    owner: "{{ searxng_user }}"
+    group: "{{ searxng_group }}"
+    mode: "0750"
+
+- name: Create settings.yml
+  when: searxng_enabled
+  ansible.builtin.copy:
+    dest: "{{ searxng_config_path }}"
+    content: "{{ searxng_config_default | combine(searxng_config, recursive=true) | to_nice_yaml }}"
+    owner: "{{ searxng_user }}"
+    group: "{{ searxng_group }}"
+    mode: "0640"

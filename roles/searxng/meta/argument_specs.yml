@@ -1,0 +1,65 @@
+---
+argument_specs:
+  main:
+    short_description: SearXNG
+    description:
+      - Fork of Searx, a privacy-respecting, hackable metasearch engine
+    seealso:
+      - name: SearXNG
+        description: Homepage
+        link: https://github.com/searxng/searxng
+    options:
+      searxng_enabled:
+        type: bool
+        required: false
+        default: false
+        description: Enable the searxng service
+      searxng_package:
+        type: str
+        required: false
+        default: nixpkgs/c555305170f8bdcc9d420912c04cdf3d6d61d08c#searxng
+        description: Nix package attribute for searxng
+      searxng_package_path:
+        type: path
+        required: false
+        default: /opt/searxng
+        description: Nix build output path for searxng
+      searxng_user:
+        type: str
+        required: false
+        default: searxng
+        description: System user for the searxng service
+      searxng_group:
+        type: str
+        required: false
+        default: searxng
+        description: System group for the searxng service
+      searxng_port:
+        type: str
+        required: false
+        default: "3020"
+        description: TCP port for the SearXNG web interface
+      searxng_config_path:
+        type: path
+        required: false
+        default: /etc/searxng/settings.yml
+        description: Path to the SearXNG configuration file
+      searxng_config:
+        type: dict
+        required: false
+        default: {}
+        description: >-
+          Additional settings for SearXNG as a mapping, rendered to YAML. See
+          [`vars/main.yml#L2-L5`](https://github.com/lightly-toasted/phomelab/blob/main/roles/searxng/vars/main.yml#L2-L5)
+          and the [SearXNG settings documentation](https://docs.searxng.org/admin/settings/index.html)
+          for available options. Change the default `server.secret_key` before
+          exposing the instance.
+      searxng_env:
+        type: dict
+        required: false
+        default: {}
+        description: >-
+          Additional environment variables for SearXNG. See
+          [`vars/main.yml#L7-L9`](https://github.com/lightly-toasted/phomelab/blob/main/roles/searxng/vars/main.yml#L7-L9)
+          and the [SearXNG settings documentation](https://docs.searxng.org/admin/settings/index.html)
+          for available options.
