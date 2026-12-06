@@ -1,6 +1,6 @@
 ---
 openwebui_enabled: false
-openwebui_package: nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#open-webui
+openwebui_package: nixpkgs/c555305170f8bdcc9d420912c04cdf3d6d61d08c#open-webui
 openwebui_package_path: /opt/openwebui
 openwebui_user: openwebui
 openwebui_group: openwebui
